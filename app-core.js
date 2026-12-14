@@ -410,11 +410,55 @@
     return best;
   }
 
+  function xlsxMissing() {
+    throw new Error('مكتبة قراءة الإكسل مش اتحملت. اعمل تحديث للصفحة (F5) وجرب تاني.');
+  }
+
+  /* بنختار التاب اللي فيه جدول موظفين فعلاً، مش أول تاب في الملف */
+  function pickEmployeeSheet(wb) {
+    var best = null;
+    wb.SheetNames.forEach(function (nm) {
+      var ws = wb.Sheets[nm];
+      if (!ws) return;
+      var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: false });
+      var hd = findHeader(rows);
+      var dataRows = hd ? countDataRows(rows, hd) : 0;
+      var score = 0;
+      if (hd) {
+        score = 2;
+        if (hd.map.code != null) score += 4;
+        if (hd.map.name != null) score += 3;
+        if (hd.map.area != null) score += 1;
+      }
+      if (dataRows > 0) score += 3;
+      var cand = { name: nm, rows: rows, score: score, dataRows: dataRows };
+      if (!best || cand.score > best.score || (cand.score === best.score && cand.dataRows > best.dataRows)) best = cand;
+    });
+    return best;
+  }
+
+  /* بنقرا الملف من محتواه مش من امتداده: zip (xlsx/xlsm) أو OLE (xls) أو نص (csv) */
+  function readWorkbook(data) {
+    if (typeof XLSX === 'undefined') xlsxMissing();
+    var u8 = (data instanceof Uint8Array) ? data : new Uint8Array(data);
+    var isZip = u8.length > 3 && u8[0] === 0x50 && u8[1] === 0x4b;
+    var isOle = u8.length > 3 && u8[0] === 0xd0 && u8[1] === 0xcf;
+    if (!isZip && !isOle) {
+      var txt = '';
+      try { txt = new TextDecoder('utf-8').decode(u8); } catch (e) { txt = ''; }
+      if (txt) {
+        if (txt.charCodeAt(0) === 0xfeff) txt = txt.slice(1);
+        return XLSX.read(txt, { type: 'string', cellDates: true });
+      }
+    }
+    return XLSX.read(u8, { type: 'array', cellDates: true });
+  }
+
   function sheetRows(data) {
-    var wb = XLSX.read(data, { type: 'array', cellDates: true });
-    var name = wb.SheetNames[0];
-    var ws = wb.Sheets[name];
-    return { name: name, rows: XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: false }) };
+    var wb = readWorkbook(data);
+    var b = pickEmployeeSheet(wb);
+    if (!b) return { name: '', rows: [] };
+    return { name: b.name, rows: b.rows };
   }
 
   function colLetter(i) {
@@ -560,7 +604,7 @@
   }
 
   function parseOvernight(data, fileName) {
-    var wb = XLSX.read(data, { type: 'array', cellDates: true });
+    var wb = readWorkbook(data);
     var cands = [];
     wb.SheetNames.forEach(function (nm) {
       var rows = XLSX.utils.sheet_to_json(wb.Sheets[nm], { header: 1, raw: true, defval: '', blankrows: false });

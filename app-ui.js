@@ -608,7 +608,13 @@
         if (ui.screen !== 'data') go('data'); else render();
         if (!parsed.columns || !parsed.columns.length) { toast(parsed.fatal || 'مش عارف أقرا الشيت'); return; }
         openColumnSheet(parsed);
-      } catch (e) { toast('مش عارف أقرا الملف: ' + (e && e.message ? e.message : 'خطأ')); }
+      } catch (e) {
+        var msg = (e && e.message) ? String(e.message) : '';
+        if (/مش اتحملت/.test(msg)) toast(msg);
+        else if (/password|encrypt/i.test(msg)) toast('الملف متحمي بكلمة سر. شيل الحماية من إكسل وجرب تاني.');
+        else if (/zip|corrupt|unsupported|End of data|Bad|Invalid/i.test(msg)) toast('الملف مش مقروء كملف إكسل. اتأكد إنه الملف الصح وانه مقفول من إكسل.');
+        else toast('مش عارف أقرا الملف: ' + (msg || 'خطأ'));
+      }
     };
     reader.readAsArrayBuffer(file);
   }
