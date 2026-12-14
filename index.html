@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطوط الورديات</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="ic-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 11h16M7.5 17v2.5M16.5 17v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></symbol>
+  <symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v5.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="5.5" y="12" width="3.6" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10.2" y="8" width="3.6" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14.9" y="4.5" width="3.6" height="12.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 16V5m0 0L8 9m4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3.5A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="ic-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4.5 4.5v12a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 3.8V8h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-wa" viewBox="0 0 24 24"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.5 20.5l4.4-1.2A8.4 8.4 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.3 0 .6.3.5.7 1 1.2 1.4.5.4 1 .6 1.3.7.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.8c.3.1.4.3.4.5 0 .5-.2 1.1-.6 1.4-.4.3-1 .5-1.7.4-1.6-.3-3.2-1.2-4.4-2.5-1.1-1.2-1.8-2.6-2-3.6-.1-.6.1-1.2.4-1.6z" fill="currentColor"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 4.5 21 20H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <div class="topbar">
+    <button class="back" id="backBtn" hidden aria-label="رجوع"><svg><use href="#ic-back"/></svg></button>
+    <h1 id="topTitle">خطوط سير الورديات</h1>
+  </div>
+
+  <main>
+    <!-- 1) الرئيسية -->
+    <section class="screen active" id="s-home">
+      <div id="demoBanner"></div>
+      <div class="card">
+        <div class="hello-title">أهلاً فريق الموارد البشرية</div>
+        <div class="hello-sub" id="homeDate">—</div>
+      </div>
+
+      <button class="btn-main" data-go="data">
+        <span class="ic"><svg><use href="#ic-upload"/></svg></span>
+        <span>
+          <span class="t">تحديث البيانات</span>
+          <span class="s">شيت الموظفين الأساسي: الأسماء والأكواد والخطوط</span>
+        </span>
+      </button>
+
+      <button class="row-btn" data-go="nights">
+        <span class="ic"><svg><use href="#ic-file"/></svg></span>
+        <span><span class="t">رفع السهرات</span><span class="s" id="homeNightsSub">كشف السهر اليومي · ممكن ترفع أكتر من ملف</span></span>
+        <span class="chev"><svg><use href="#ic-chev"/></svg></span>
+      </button>
+
+      <button class="row-btn" data-go="shift">
+        <span class="ic"><svg><use href="#ic-cal"/></svg></span>
+        <span><span class="t">وردية النهاردة</span><span class="s" id="homeShiftSub">—</span></span>
+        <span class="chev"><svg><use href="#ic-chev"/></svg></span>
+      </button>
+
+      <button class="row-btn" data-go="report">
+        <span class="ic"><svg><use href="#ic-file"/></svg></span>
+        <span><span class="t">كشوف السيارات</span><span class="s" id="homeReportSub">الوردية العادية والسهر وموقف السيارات · جاهزة للطباعة</span></span>
+        <span class="chev"><svg><use href="#ic-chev"/></svg></span>
+      </button>
+
+      <button class="row-btn" data-go="vehicles">
+        <span class="ic"><svg><use href="#ic-bus"/></svg></span>
+        <span><span class="t">العربيات</span><span class="s" id="homeVehSub">الخطوط والسعات والسواقين</span></span>
+        <span class="chev"><svg><use href="#ic-chev"/></svg></span>
+      </button>
+
+      <button class="row-btn" data-go="emp">
+        <span class="ic"><svg><use href="#ic-file"/></svg></span>
+        <span><span class="t">قاعدة الموظفين</span><span class="s" id="homeEmpSub">الأكواد والأسماء والخطوط · تتعدل من هنا</span></span>
+        <span class="chev"><svg><use href="#ic-chev"/></svg></span>
+      </button>
+
+      <button class="row-btn" data-go="routes">
+        <span class="ic"><svg><use href="#ic-cal"/></svg></span>
+        <span><span class="t">الخطوط ونقاط التحميل</span><span class="s" id="homeRoutesSub">كل خط بنقاطه والعربية المسؤولة عنه</span></span>
+        <span class="chev"><svg><use href="#ic-chev"/></svg></span>
+      </button>
+
+      <div class="sec-title">ملخص وردية النهاردة</div>
+      <div class="stats" id="homeStats"></div>
+      <div class="note">يعمل بدون إنترنت · البيانات محفوظة على الجهاز</div>
+      <div class="card" style="padding:12px 14px;margin-top:14px">
+        <div class="sec-title" style="margin-top:0">البيانات والنسخ الاحتياطي</div>
+        <div class="note" style="text-align:start;margin:0 0 10px">بياناتك محفوظة على الجهاز ده. تقدر تطلّعها في ملف وتفتحه على أي جهاز تاني.</div>
+        <button class="btn-ghost" id="exportAllHome">تصدير بياناتي (ملف JSON)</button>
+        <button class="btn-ghost" id="importAllHome" style="margin-top:8px">استيراد ملف بيانات</button>
+        <input type="file" id="importFileHome" accept=".json,application/json" style="display:none">
+      </div>
+      <div class="credit">فكرة وتنفيذ: محمود طه · 01096979892</div>
+      <div class="logout-row"><button class="btn-ghost" id="logoutBtn">خروج من الحساب</button></div>
+    </section>
+
+    <!-- 2أ) تحديث البيانات -->
+    <section class="screen" id="s-data">
+      <div class="card" style="padding:6px 14px">
+        <div class="slot">
+          <span class="ic"><svg><use href="#ic-file"/></svg></span>
+          <span class="body">
+            <div class="t">شيت الموظفين الأساسي</div>
+            <div class="f" id="empFile">xlsx, xls, csv · أسماء وأكواد وخطوط</div>
+          </span>
+          <button class="link-btn" id="pickEmp">استبدال</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">فحص الشيت</div>
+        <div id="dataChecks"></div>
+      </div>
+      <button class="btn-solid" id="saveData">حفظ ومتابعة</button>
+      <div class="note">الشيت بيتقرا على التليفون نفسه، ومفيش أي بيانات بتطلع منه.</div>
+    </section>
+
+    <!-- 2ب) رفع السهرات -->
+    <section class="screen" id="s-nights">
+      <div class="card" style="padding:2px 14px" id="nightFilesList"></div>
+      <button class="btn-ghost" id="addNights">إضافة ملفات سهر</button>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">ملفات مستنية الحفظ</div>
+        <div id="nightChecks"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">تعارض في الأكواد</div>
+        <div id="nightConflicts"></div>
+      </div>
+      <button class="btn-solid" id="saveNights">حفظ السهرات</button>
+      <div class="note">كل قسم ممكن يبعت كشفه لوحده. البرنامج بيجمعهم في نفس اليوم، ولو نفس الكود جه في ملفين بوقت مختلف بيظهر هنا.</div>
+    </section>
+
+    <!-- 2ج) قاعدة الموظفين -->
+    <section class="screen" id="s-emp">
+      <div class="card" style="padding:10px 14px">
+        <input id="empSearch" placeholder="دور بالاسم أو الكود أو الخط" style="width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:13px;font-family:inherit;background:#FAFCFB">
+      </div>
+      <div class="card" style="padding:2px 14px" id="empRows"></div>
+      <button class="btn-ghost" id="addEmp">+ موظف جديد</button>
+      <div class="note" id="empNote">—</div>
+    </section>
+
+    <!-- 2د) الخطوط ونقاط التحميل -->
+    <section class="screen" id="s-routes">
+      <div class="card" style="padding:2px 14px" id="routeRows"></div>
+      <button class="btn-ghost" id="addRoute">+ خط جديد</button>
+      <div class="note">الرقم اللي جنب الخط = عدد الموظفين اللي على الخط ده في القاعدة.</div>
+    </section>
+
+    <!-- 3) وردية النهاردة -->
+    <section class="screen" id="s-shift">
+      <div class="date-head" id="shiftDate">—</div>
+      <div class="stats" id="shiftStats" style="margin-bottom:10px"></div>
+      <div id="shiftMeals"></div>
+      <div id="shiftCards"></div>
+    </section>
+
+    <!-- 3ب) كشوف السيارات -->
+    <section class="screen" id="s-report">
+      <div class="seg seg3" id="repSeg" style="margin-bottom:10px">
+        <button data-rep="pm">الوردية العادية</button>
+        <button data-rep="night" class="on">السهر</button>
+        <button data-rep="fleet">موقف السيارات</button>
+      </div>
+      <div class="card" style="padding:10px 14px">
+        <div style="display:flex;gap:8px">
+          <input type="date" id="repDate" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:13px;font-family:inherit;background:#FAFCFB">
+          <span id="repDeptWrap" style="flex:1;min-width:0"><select id="repDept" style="width:100%"></select></span>
+        </div>
+      </div>
+      <div id="reportBody"></div>
+      <button class="btn-solid" id="repPdf">تصدير PDF للطباعة</button>
+      <button class="btn-ghost" id="repShare">مشاركة على واتساب</button>
+      <div class="note">«الوردية العادية» و«السهر»: كشفين منفصلين، كل واحد بيتطبع لوحده، وفيه كل عربية وركابها وأكوادهم ونقطة التحميل ووقت التحرك. «موقف السيارات»: حالة كل عربية في اليوم (على الخط / ساهرة / الاتنين / فاضية / في الورشة).</div>
+    </section>
+
+    <!-- 4) تفاصيل العربية -->
+    <section class="screen" id="s-detail">
+      <div class="card" style="padding:12px 14px">
+        <div style="display:flex;align-items:baseline;gap:6px">
+          <div class="veh-card-nm" style="font-size:16px;font-weight:700" id="detailName">—</div>
+          <div style="font-size:12px;color:var(--muted)" id="detailSeats"></div>
+        </div>
+        <div class="route" id="detailRoute" style="font-size:11.5px;color:var(--muted);margin-top:3px"></div>
+      </div>
+      <div class="seg" id="detailSeg">
+        <button data-run="pm" class="on">٤ العصر</button>
+        <button data-run="night">خروج السهر</button>
+      </div>
+      <div class="card" style="padding:4px 14px" id="detailList"></div>
+    </section>
+
+    <!-- 5) العربيات -->
+    <section class="screen" id="s-vehicles">
+      <div class="card">
+        <div class="toggle-row">
+          <span class="ic" style="width:40px;height:40px;border-radius:12px;background:var(--amber-soft);color:var(--amber);display:grid;place-items:center"><svg style="width:20px;height:20px"><use href="#ic-bus"/></svg></span>
+          <span>
+            <div class="t">تشغيل العربية ٧ راكب</div>
+            <div class="s">للطوارئ في السهر، وللخطوط اللي راكبها ٧ أو أقل</div>
+          </span>
+          <button class="switch" id="sevenSwitch" aria-label="تشغيل العربية ٧ راكب"><i></i></button>
+        </div>
+      </div>
+      <div class="card" style="padding:2px 14px" id="vehicleRows"></div>
+      <button class="btn-ghost" id="addVeh">+ عربية جديدة</button>
+      <button class="btn-ghost" id="uploadPrices">رفع شيت أسعار العربيات</button>
+      <div class="card" style="padding:2px 14px;margin-top:12px">
+        <div class="sec-title" style="margin-top:10px">مناطق أسيوط في البرنامج</div>
+        <div id="geoList"></div>
+        <div class="note" style="text-align:start;margin:6px 0 10px">بيانات المناطق محفوظة جوه البرنامج من OpenStreetMap contributors (ODbL).</div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">التخزين والنسخ الاحتياطي</div>
+        <div class="s" id="storageLine" style="font-size:12px;color:var(--muted)">—</div>
+        <button class="btn-ghost" id="backupBtn" style="margin-top:10px">اعمل نسخة احتياطية</button>
+        <button class="btn-ghost" id="exportAll" style="margin-top:8px">تصدير كل البيانات (ملف JSON)</button>
+        <button class="btn-ghost" id="importAll" style="margin-top:8px">استيراد ملف بيانات من جهاز تاني</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+        <div class="note" style="text-align:start;margin:8px 0 0">الملف اللي بيطلع من التليفون بيتفتح هنا بالزرار التاني، والعكس.</div>
+      </div>
+      <div class="note">شيت الأسعار: اسم الخط · نوع العربية · عدد الكراسي · سعر الوردية · سعر السهر</div>
+    </section>
+
+    <!-- 6) التصدير -->
+    <section class="screen" id="s-export">
+      <div class="card" style="padding:2px 14px" id="exportRows"></div>
+      <button class="btn-solid" id="exportAllPdf">تحميل كل العربيات PDF</button>
+      <button class="btn-ghost" id="exportAllXlsx">تحميل كل العربيات إكسل</button>
+      <button class="wa-btn" id="shareWa"><svg><use href="#ic-wa"/></svg> مشاركة على واتساب</button>
+      <div class="note" id="exportNote">ملف PDF وإكسل لكل عربية بخطها وركابها.</div>
+    </section>
+
+    <!-- 7) التحليلات -->
+    <section class="screen" id="s-analytics">
+      <div class="kpi" id="anKpi"></div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">إشغال العربيات النهاردة</div>
+        <div id="anOccupancy"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">التكلفة والتوفير</div>
+        <div id="anCost"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">الوجبات</div>
+        <div id="anMeals"></div>
+        <div style="display:flex;gap:6px;margin-top:10px">
+          <div class="field" style="flex:1;margin:0"><label>حد الوجبة (ساعات)</label><input id="mealThreshold" type="number" step="0.5" min="0" max="24" inputmode="decimal" placeholder="مش محدد"></div>
+          <div class="field" style="flex:1;margin:0"><label>وجبات للفرد</label><input id="mealsPer" type="number" step="1" min="1" max="6" inputmode="numeric" value="1"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">السهر لكل قسم</div>
+        <div id="anDepts"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">متكررين في السهر</div>
+        <div id="anRepeat"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">توقعات بكرة</div>
+        <div id="anPredict"></div>
+        <div class="learn-box" id="anLearn" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">خطوط في خطر</div>
+        <div id="anRisk"></div>
+      </div>
+      <div class="note">كل الحسابات بتتم على التليفون. التوقعات تقدير مش أكيد، ودقتها بتزيد مع كل يوم شيت جديد.</div>
+    </section>
+  </main>
+
+  <nav class="nav" id="nav">
+    <button data-go="home" class="on"><svg><use href="#ic-home"/></svg>الرئيسية</button>
+    <button data-go="shift"><svg><use href="#ic-cal"/></svg>وردية النهاردة</button>
+    <button data-go="vehicles"><svg><use href="#ic-bus"/></svg>العربيات</button>
+    <button data-go="export"><svg><use href="#ic-share"/></svg>التصدير</button>
+    <button data-go="analytics"><svg><use href="#ic-chart"/></svg>التحليلات</button>
+  </nav>
+
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<input type="file" id="fileEmp" accept=".xlsx,.xls,.xlsm,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none">
+<input type="file" id="fileNights" multiple accept=".xlsx,.xls,.xlsm,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none">
+
+<div class="login-scr" id="loginScr">
+  <div class="login-card">
+    <div class="login-logo">خطوط سير سيارات الورديات</div>
+    <div class="login-sub">تسجيل الدخول للمتابعة</div>
+    <label class="login-lbl" for="loginUser">اسم المستخدم</label>
+    <input class="login-inp" id="loginUser" type="text" dir="ltr" autocomplete="username" spellcheck="false">
+    <label class="login-lbl" for="loginPass">كلمة السر</label>
+    <input class="login-inp" id="loginPass" type="password" dir="ltr" autocomplete="current-password">
+    <div class="login-err" id="loginErr"></div>
+    <button class="login-btn" id="loginBtn">دخول</button>
+    <div class="credit" style="margin-top:18px">فكرة وتنفيذ: محمود طه · 01096979892</div>
+  </div>
+</div>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="geo.js"></script>
+<script src="demo.js"></script>
+<script src="app-core.js"></script>
+<script src="app-export.js"></script>
+<script src="sha256.js"></script>
+<script src="app-ui.js"></script>
+</body>
+</html>
